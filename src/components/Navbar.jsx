@@ -29,7 +29,10 @@ export default function Navbar() {
     { to: "/teacher-dashboard", label: "My Dashboard", icon: <FiHome /> },
     { to: "/upload-notes", label: "Upload Notes", icon: <FiBookOpen /> },
   ];
-  const links = role === "teacher" ? teacherLinks : studentLinks;
+  const adminLinks = [
+    { to: "/admin-dashboard", label: "Admin Panel", icon: <FiHome /> },
+  ];
+  const links = role === "teacher" ? teacherLinks : role === "admin" ? adminLinks : studentLinks;
   const isActive = (path) => location.pathname === path;
 
   return (
@@ -38,7 +41,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link
-          to={role === "teacher" ? "/teacher-dashboard" : "/student-dashboard"}
+          to={role === "teacher" ? "/teacher-dashboard" : role === "admin" ? "/admin-dashboard" : "/student-dashboard"}
           className="flex items-center gap-2"
         >
           <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">E</div>

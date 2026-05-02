@@ -6,9 +6,10 @@ import Login from './pages/Login';
 import TeacherDashboard from './pages/TeacherDashboard';
 import UploadAssignment from "./pages/UploadAssignment";
 import UploadNotes from "./pages/UploadNotes";
+import AdminDashboard from './pages/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 
-const noNavbarRoutes = ["/", "/login"];
+const noNavbarRoutes = ["/", "/login", "/admin-dashboard"];
 
 const App = () => {
   const location = useLocation();
@@ -31,6 +32,9 @@ const App = () => {
         } />
         <Route path="/upload-notes" element={
           <ProtectedRoute role="teacher"><UploadNotes /></ProtectedRoute>
+        } />
+        <Route path="/admin-dashboard" element={
+          <ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>
         } />
       </Routes>
     </>

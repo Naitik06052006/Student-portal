@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { FiEye, FiEyeOff, FiUser, FiLock } from "react-icons/fi";
+import { store } from "../store";
 
-const USERS = [
-  { username: "teacher", password: "teacher123", role: "teacher", name: "Teacher" },
-  { username: "student", password: "student123", role: "student", name: "Student" },
-];
+function buildUsers() {
+  const admins  = store.admins.map((u)   => ({ ...u, role: "admin" }));
+  const teachers = store.teachers.map((u) => ({ ...u, role: "teacher" }));
+  const students = store.students.map((u) => ({ ...u, role: "student" }));
+  return [...admins, ...teachers, ...students];
+}
 
 export default function Login() {
   const [role, setRole] = useState("");
@@ -18,7 +21,8 @@ export default function Login() {
   const handleLogin = (e) => {
     e.preventDefault();
     setError("");
-    const user = USERS.find(
+    const users = buildUsers();
+    const user = users.find(
       (u) => u.username === username && u.password === password && u.role === role
     );
     if (!user) {
@@ -29,7 +33,9 @@ export default function Login() {
     localStorage.setItem("name", user.name);
     localStorage.setItem("role", user.role);
     localStorage.setItem("loggedIn", "true");
-    navigate(user.role === "teacher" ? "/teacher-dashboard" : "/student-dashboard");
+    if (user.role === "admin")   navigate("/admin-dashboard");
+    else if (user.role === "teacher") navigate("/teacher-dashboard");
+    else navigate("/student-dashboard");
   };
 
   return (
@@ -98,8 +104,9 @@ export default function Login() {
                 required
               >
                 <option value="">Choose your role</option>
-                <option value="student">🎓 I'm a student</option>
+                <option value="admin">🛡️ I'm an admin</option>
                 <option value="teacher">👨🏫 I'm a teacher</option>
+                <option value="student">🎓 I'm a student</option>
               </select>
             </div>
 
@@ -151,16 +158,21 @@ export default function Login() {
           {/* Demo hint */}
           <div className="mt-8 bg-blue-50 border border-blue-100 rounded-xl p-4">
             <p className="text-xs font-semibold text-blue-700 mb-2">🔑 Try it out with these demo accounts</p>
-            <div className="grid grid-cols-2 gap-2 text-xs text-blue-600">
+            <div className="grid grid-cols-3 gap-2 text-xs text-blue-600">
               <div className="bg-white rounded-lg p-2.5 border border-blue-100">
-                <p className="font-bold mb-1">🎓 Student</p>
-                <p>username: <span className="font-semibold">student</span></p>
-                <p>password: <span className="font-semibold">student123</span></p>
+                <p className="font-bold mb-1">🛡️ Admin</p>
+                <p>user: <span className="font-semibold">admin</span></p>
+                <p>pass: <span className="font-semibold">admin123</span></p>
               </div>
               <div className="bg-white rounded-lg p-2.5 border border-blue-100">
                 <p className="font-bold mb-1">👨🏫 Teacher</p>
-                <p>username: <span className="font-semibold">teacher</span></p>
-                <p>password: <span className="font-semibold">teacher123</span></p>
+                <p>user: <span className="font-semibold">teacher</span></p>
+                <p>pass: <span className="font-semibold">teacher123</span></p>
+              </div>
+              <div className="bg-white rounded-lg p-2.5 border border-blue-100">
+                <p className="font-bold mb-1">🎓 Student</p>
+                <p>user: <span className="font-semibold">student</span></p>
+                <p>pass: <span className="font-semibold">student123</span></p>
               </div>
             </div>
           </div>
